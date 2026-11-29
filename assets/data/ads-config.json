@@ -1,11 +1,7 @@
 {
-  "version": 4,
+  "version": 5,
   "provider": "adsterra",
   "popunder": {
-    "monetag": {
-      "enabled": false,
-      "zoneId": "12310947"
-    },
     "adsterra": {
       "enabled": true,
       "scriptUrl": "https://afders.org/1/e8e3e18e23bc98912be677b7e4e98def"
