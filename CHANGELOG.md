@@ -1,3 +1,14 @@
+## 2026-11-29 — New Adsterra formats and independent Smartlink control
+
+- **Status:** IMPLEMENTED ON ISOLATED AUDIT BRANCH / PRODUCTION DEPLOYMENT NOT PERFORMED.
+- **Files changed:** `assets/data/ads-config.json`, `assets/js/jaziel-ads.js`, `admin/admin.js`, `admin/index.html`, `index.html`, `article.html`, plus generated static article pages after the article-generation workflow completes.
+- **Adsterra formats:** Replaced the previous Popunder URL with the user's new `afders.org` script; added the supplied Native Banner, Social Bar, 300×250 banner, and 320×50 banner codes. Responsive banner units are isolated in individual iframe documents so their global `atOptions` values do not overwrite one another.
+- **Controls:** Adsterra Popunder and Smartlink have separate ON/OFF switches in Admin → Settings. Initial configuration preserves Adsterra Popunder ON and sets Smartlink OFF. Monetag OnClick Popunder remains OFF; existing Monetag In-Page Push and Vignette scripts remain intact.
+- **Continue Reading:** When Smartlink is ON, its destination opens in a new tab from the click gesture while the current tab follows the original pagination URL. When OFF, normal pagination is unchanged.
+- **Security/validation:** Popunder URL validation is restricted to HTTPS `afders.org` paths matching the supplied `/1/{32-hex-id}` pattern. Smartlink destination is locked to the exact URL supplied by the user. No tokens or credentials are stored in the public configuration.
+- **Deployment:** No merge to `main`; production deployment has not been authorized or performed. Generated static article pages are refreshed by the existing article-generation workflow after the template change.
+- **Verification:** Configuration JSON and source-level checks are being verified. Live ad delivery, publisher account approval, browser popup behavior, and actual earnings are not confirmed by repository changes.
+
 ## 2026-11-29 — Switch Popunder back to Adsterra
 
 - **Status:** CONFIGURATION UPDATED ON ISOLATED AUDIT BRANCH / DEPLOYMENT NOT PERFORMED.
