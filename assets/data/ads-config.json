@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "provider": "adsterra",
   "popunder": {
     "monetag": {
@@ -8,7 +8,11 @@
     },
     "adsterra": {
       "enabled": true,
-      "scriptUrl": "https://pl32296916.profitableratecpmnetwork.com/75/30/fd/7530fd5e296928b88bd3fc7ea6100a04.js"
+      "scriptUrl": "https://afders.org/1/e8e3e18e23bc98912be677b7e4e98def"
     }
+  },
+  "smartlink": {
+    "enabled": false,
+    "url": "https://arwf.org/4/567be2a4b422daea7690ad194e4426c1"
   }
 }
