@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - "audit/**"
     paths:
       - "articles.json"
       - "article.html"
@@ -25,7 +26,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -44,6 +45,48 @@ jobs:
               process.exit(1);
             }
             console.log(`Verified ${articles.length} generated article pages.`);
+          '
+      - name: Verify generated article SEO and asset paths
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const data = JSON.parse(fs.readFileSync("articles.json", "utf8"));
+            const articles = Array.isArray(data.articles) ? data.articles : [];
+            for (const article of articles) {
+              const file = "articles/" + article.slug + ".html";
+              const html = fs.readFileSync(file, "utf8");
+              const marker = "application/ld+json";
+              const start = html.indexOf(marker);
+              if (start < 0) throw new Error("Missing Article JSON-LD: " + article.slug);
+              const bodyStart = html.indexOf(">", start) + 1;
+              const bodyEnd = html.indexOf("</script>", bodyStart);
+              if (bodyEnd < 0) throw new Error("Unclosed Article JSON-LD: " + article.slug);
+              const schema = JSON.parse(html.slice(bodyStart, bodyEnd));
+              const expectedUrl = "https://jazielstory.site/articles/" + article.slug + ".html";
+              if (schema["@type"] !== "Article" || schema.mainEntityOfPage?.["@id"] !== expectedUrl) {
+                throw new Error("Invalid Article JSON-LD identity: " + article.slug);
+              }
+              if (!html.includes("../assets/js/main.js")) throw new Error("Incorrect main.js path: " + article.slug);
+            }
+            console.log("Verified Article JSON-LD and relative main.js paths for " + articles.length + " pages.");
+          '
+      - name: Verify homepage and All Stories fallbacks
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const data = JSON.parse(fs.readFileSync("articles.json", "utf8"));
+            const articles = Array.isArray(data.articles) ? data.articles : [];
+            const home = fs.readFileSync("index.html", "utf8");
+            const all = fs.readFileSync("all.html", "utf8");
+            const latestExpected = Math.min(12, Math.max(0, articles.length - 1));
+            const latestCount = (home.match(/class="story-card"/g) || []).length;
+            const allCount = (all.match(/class="story-card"/g) || []).length;
+            if (latestCount !== latestExpected) throw new Error("Homepage fallback story count mismatch.");
+            if (allCount !== articles.length) throw new Error("All Stories fallback count mismatch.");
+            if (home.includes("JAZIEL:CATEGORY_NAV") || home.includes("JAZIEL:FEATURED_STORY") || all.includes("JAZIEL:ALL_STORIES")) {
+              throw new Error("A generated fallback placeholder remains in public HTML.");
+            }
+            console.log("Verified homepage fallback (" + latestCount + " latest cards) and All Stories fallback (" + allCount + " cards).");
           '
       - name: Verify sitemap and robots.txt
         run: |
@@ -64,13 +107,13 @@ jobs:
       - name: Commit generated pages
         run: |
           # git diff ignores untracked files; mark new pages intent-to-add first.
-          git add -N -f articles/ sitemap.xml robots.txt
-          if git diff --quiet -- articles/ sitemap.xml robots.txt; then
-            echo "Static article pages are already up to date."
+          git add -N -f articles/ sitemap.xml robots.txt index.html all.html
+          if git diff --quiet -- articles/ sitemap.xml robots.txt index.html all.html; then
+            echo "Generated article pages, sitemap, homepage, and All Stories are already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f articles/ sitemap.xml robots.txt
+          git add -f articles/ sitemap.xml robots.txt index.html all.html
           git commit -m "Build static article pages with OG metadata"
           git push

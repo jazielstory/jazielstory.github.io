@@ -1,3 +1,53 @@
+## 2026-11-29 — Remove Monetag advertising integration; Adsterra only
+
+- **Status:** IMPLEMENTED ON ISOLATED AUDIT BRANCH / PRODUCTION DEPLOYMENT NOT PERFORMED.
+- **Reason:** User explicitly requested removing Monetag ad code from Jaziel Story.
+- **Files changed:** `assets/js/jaziel-ads.js`, `assets/data/ads-config.json`, `admin/admin.js`, `admin/index.html`, `privacy.html`, `terms.html`, `.github/scripts/generate-static-articles.mjs`, `sw.js`, `index.html`, `article.html`, `all.html`, `about.html`, `contact.html`, `category.html`, `search.html`, and all 7 static article HTML files.
+- **Removed:** Monetag In-Page Push, Vignette, and OnClick/Popunder loaders; Monetag Admin switch and legacy config handling; Monetag policy references; and the former third-party worker import from `sw.js`.
+- **Retained:** Adsterra Popunder, Smartlink, Native, Social Bar, and 300×250 / 320×50 banner integrations. `sw.js` is now a neutral worker without a third-party ad import.
+- **Configuration:** Version 5, provider `adsterra`; Adsterra Popunder ON; Smartlink OFF. No Monetag settings remain in the active public config.
+- **Cache refresh:** Updated the shared loader cache key to `20261129-adsterra-only` across root pages, utility pages, Admin, and all 7 static article pages; the generator uses the same key.
+- **Implementation commits:** loader `dad818ac26b8dc50cb83bddd8c513a1bd2511728`; config `7bc1b93331cd084772459c6632488ea6102d4ec6`; Admin final `8c54b976cd697ccbdfb17e2d9cc1d27396d58e43`; worker `a0eb39b9d508fee0bd94ebdca5c35fc4b98ae4f5`; generator `dfc223fe1f334db39513977ec9e9c7d39c335cf4`; privacy `b7dffb662f3b69d729a71422e98b10fdf07a0219`; terms `caa92dc6ffe26814f2a9ded6dcd0aee4a01df486`.
+- **Verification:** Source/config review completed; JavaScript syntax and live ad delivery still require automated/browser verification.
+- **Deployment:** No merge to `main`; no production deployment. This work remains on `audit/fix-jaziel-story-2026-11-28`.
+
+## 2026-11-29 — New Adsterra formats and independent Smartlink control
+
+- **Status:** IMPLEMENTED ON ISOLATED AUDIT BRANCH / PRODUCTION DEPLOYMENT NOT PERFORMED.
+- **Files changed:** `assets/data/ads-config.json`, `assets/js/jaziel-ads.js`, `admin/admin.js`, `admin/index.html`, `index.html`, `article.html`, and all 7 HTML files in `articles/` (6 generated article pages plus one legacy page).
+- **Adsterra formats:** Replaced the previous Popunder URL with the user's new `afders.org` script; added the supplied Native Banner, Social Bar, 300×250 banner, and 320×50 banner codes. Responsive banner units are isolated in individual iframe documents so their global `atOptions` values do not overwrite one another.
+- **Controls:** Adsterra Popunder and Smartlink have separate ON/OFF switches in Admin → Settings. Initial configuration preserves Adsterra Popunder ON and sets Smartlink OFF. All Monetag ad loaders and controls have now been removed in the 2026-11-29 Adsterra-only cleanup.
+- **Continue Reading:** When Smartlink is ON, its destination opens in a new tab from the click gesture while the current tab follows the original pagination URL. When OFF, normal pagination is unchanged.
+- **Security/validation:** Popunder URL validation is restricted to HTTPS `afders.org` paths matching the supplied `/1/{32-hex-id}` pattern. Smartlink destination is locked to the exact URL supplied by the user. No tokens or credentials are stored in the public configuration.
+- **Deployment:** No merge to `main`; production deployment has not been authorized or performed. Generated static article pages are refreshed by the existing article-generation workflow after the template change.
+- **Implementation commits:** `62a34260609276fbbffa5fd6596e5536c7a14337` (config), `7b9aac737d5fe091973b830a4b53e8ce5689e565` / `f8df19f6b82750308ab85a6f4d7de6bd129570ad` / `476295f1065e0996c6c03161186ed1737029588f` (ad loader), `a606203adcf592d137e2da81a3796ac98b5fed84` (Admin), `3142c4a640100f929b22b194d71ee47156fbe8b2` / `167e0904995b47c9d817bb4c61fbd31d5a632c1e` (public templates), `28150fcc77ee2b5621dbbdcc702b9c7a78672be7` (Admin cache), and `2404fc776aa289a84be88f50e93739b369689378` (legacy article cache). Documentation commits: `de0350c5791247b89cc03058c7a2694aabbef448`, `9ff7b8238d690e4c3de0527d8ab95a20030d4bce`, `9091fef10e681f5d43ff095e55bd4c69a9f25568`, `ea1f08c0fb60c044d465fc0e0d27193dec86666c`.
+- **Verification:** Admin and ad-loader JavaScript passed syntax parsing; configuration JSON parsed successfully; supplied ad URLs, independent toggles, and the Continue Reading handler were checked. All 7 HTML files in `articles/` were checked and use the new cache key. Live ad delivery, publisher account approval, browser popup behavior, and actual earnings are not confirmed by repository checks.
+
+## 2026-11-29 — Switch Popunder back to Adsterra
+
+- **Status:** CONFIGURATION UPDATED ON ISOLATED AUDIT BRANCH / DEPLOYMENT NOT PERFORMED.
+- **Priority/reason:** P1 — user requested returning Jaziel Story's Popunder provider to Adsterra instead of Monetag/ExoClick.
+- **Files changed:** `assets/data/ads-config.json`, `README.md`, `CHANGELOG.md`.
+- **What changed:** Set the public ads configuration to provider `adsterra`, enabled Adsterra Popunder using the existing validated Adsterra script URL, and kept Monetag OnClick Popunder disabled.
+- **Preserved:** Existing Adsterra Native Banner, Social Bar, and other banner placements; 
+- **Configuration commit:** `e64688de27fde1b70151ad3dd5018c40a4418c78`.
+- **Verification:** Configuration was written successfully and uses the Adsterra URL already present in the repository. Loader source validates HTTPS Adsterra JavaScript URLs on `*.profitableratecpmnetwork.com`. Live ad delivery has not been tested.
+- **Deployment:** No merge to `main` and no GitHub Pages production deployment. Changes remain on `audit/fix-jaziel-story-2026-11-28`.
+
+## 2026-11-28 — Dual-provider Popunder controls, Article JSON-LD, and generator path repair
+
+- **Status:** IMPLEMENTED ON ISOLATED BRANCH / AUTOMATED VERIFICATION PENDING.
+- **Priority/reason:** P1 — Admin Popunder controls did not match the deployed v2 configuration, Monetag OnClick loaded unconditionally, generated article pages referenced the root main.js path incorrectly, and Article JSON-LD was absent from production generation.
+- **Branch:** `audit/fix-jaziel-story-2026-11-28` (created from `main`; not merged).
+- **Files changed:** `.github/scripts/generate-static-articles.mjs`, `.github/workflows/generate-static-articles.yml`, `assets/js/jaziel-ads.js`, `assets/data/ads-config.json`, `admin/admin.js`, `admin/index.html`, `index.html`, `all.html`, `privacy.html`, `terms.html`, `README.md`, `CHANGELOG.md`.
+- **Popunder:** Added independent Monetag OnClick and Adsterra Popunder switches. Both default OFF. Existing Monetag In-Page Push and Vignette loader code is preserved. The Admin saves a version 3 public config; the public loader validates Adsterra script URLs and supports legacy v1/v2 configuration without enabling a disabled legacy toggle.
+- **SEO:** Static article generation now adds Article JSON-LD, publication/modification dates when available, article section, Twitter image alt, and per-article canonical identity without changing Article Schema v1 or `articles.json`.
+- **Path repair:** Generated article pages now preserve the main.js cache query while rewriting the script path relative to `/articles/`.
+- **Workflow:** Static generation can run on this isolated audit branch and checks JSON-LD plus the generated main.js path. It checks out and pushes to the triggering ref; the GitHub Pages deployment workflow remains restricted to `main`.
+- **Policy pages:** Privacy and Terms now describe Monetag and/or Adsterra consistently; Terms date updated to November 2026.
+- **Preserved:** Article Schema v1, all published article records, all drafts, existing body content, In-Page Push, Vignette, Social Bar, Native Banner, and other banner placements. Homepage and All Stories now receive generator-managed HTML fallback content from `articles.json`; the existing JavaScript loaders remain in place and refresh the same content without adding duplicate loaders.
+- **Verification:** Source-level checks and branch Actions checks pending. No production merge or deployment performed.
+
 ## 2026-11-28 — Image alt text and caption display standard
 - **Status:** IMPLEMENTED / AUTOMATED VERIFICATION PENDING.
 - **Priority/reason:** P1 — prevent internal image metadata and repetitive captions from appearing as reader-facing article copy.
@@ -429,19 +479,16 @@ For every future repository change:
 - No changes to publishing, `articles.json`, Article Schema v1, OG metadata, pagination, or public pages.
 
 
-## Monetag ads — permanent publishing and maintenance rule (2026-11-21)
+## Adsterra ads — permanent publishing and maintenance rule (updated 2026-11-29)
 
-- **Provider:** Monetag only. Do not restore Adsterra scripts or run Adsterra alongside Monetag unless the site owner explicitly requests a provider change.
-- **Active formats configured in the shared loader:**
-  - In-Page Push: zone ID `12310830`, script `https://nap5k.com/tag.min.js`.
-  - Vignette: zone ID `12310939`, script `https://n6wxm.com/vignette.min.js`.
-  - OnClick (Popunder): zone ID `12310947`, script `https://al5sm.com/tag.min.js`.
-- **Shared loader:** `assets/js/jaziel-ads.js` is the single source for loading the three Monetag formats. Each format has its own once-per-page guard. Do not duplicate these scripts in individual pages or article content.
-- **Verification worker:** Keep root `sw.js` unchanged; it is the Monetag site-verification/service-worker file and is separate from the ad-zone scripts.
+- **Provider:** Adsterra only. Do not reintroduce Monetag scripts, worker imports, controls, or policy references unless the site owner explicitly requests a provider change.
+- **Active formats:** Adsterra Popunder, Smartlink, Native, Social Bar, 300×250 banner, and 320×50 banner. The exact URLs and IDs are defined in `assets/js/jaziel-ads.js` and `assets/data/ads-config.json`.
+- **Shared loader:** `assets/js/jaziel-ads.js` is the single source for Adsterra integrations. Do not duplicate scripts in individual pages or article content.
+- **Worker:** `sw.js` must not import third-party ad scripts. It is retained as a neutral worker only.
 - **Page templates and cache key:** Public root pages and `article.html` must load the shared file with the current versioned URL. When the loader changes, update its cache-busting query in all public page references and the generator/template flow.
 - **New static articles:** `.github/scripts/generate-static-articles.mjs` must rewrite the loader path to `../assets/js/jaziel-ads.js` for generated files inside `/articles/`. Keep `article.html` and the generator in sync, then regenerate and verify generated pages.
-- **No duplicate loading:** Do not add a second copy of any zone script to the HTML template, generated pages, or article body. Do not confuse the Monetag verification `sw.js` with the ad loader.
-- **Deployment and reporting:** A committed script does not prove an ad is being served. Verify GitHub Actions/Pages deployment, inspect the live page, and check Monetag statistics. Ad serving and revenue depend on Monetag processing, visitor eligibility, browser settings, and traffic.
+- **No duplicate loading:** Do not add a second copy of any zone script to the HTML template, generated pages, or article body. Do not restore third-party ad-worker imports.
+- **Deployment and reporting:** A committed script does not prove an ad is being served. Verify GitHub Actions/Pages deployment, inspect the live page, and check Adsterra statistics. Ad serving and revenue depend on Monetag processing, visitor eligibility, browser settings, and traffic.
 - **Testing safety:** Test with a clean browser session and ad blocking disabled, but do not repeatedly click ads or generate artificial clicks/impressions.
 
 
