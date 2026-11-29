@@ -1,92 +1,16 @@
-/* =========================================================
-   JAZIEL — Monetag and Adsterra advertising integration
-   Existing In-Page Push and Vignette zones remain independent.
-   Popunder providers are controlled separately by ads-config.json.
-   ========================================================= */
+/* JAZIEL — Adsterra display ads with independent Popunder and Smartlink controls. */
 (() => {
-  "use strict";
-
-  // Existing Monetag In-Page Push zone — unchanged.
-  if (!window.__jazielMonetagInPagePushLoaded) {
-    window.__jazielMonetagInPagePushLoaded = true;
-    const inPagePush = document.createElement("script");
-    inPagePush.dataset.zone = "12310830";
-    inPagePush.src = "https://nap5k.com/tag.min.js";
-    inPagePush.async = true;
-    (document.body || document.documentElement).appendChild(inPagePush);
-  }
-
-  // Existing Monetag Vignette zone — unchanged.
-  if (!window.__jazielMonetagVignetteLoaded) {
-    window.__jazielMonetagVignetteLoaded = true;
-    const vignette = document.createElement("script");
-    vignette.dataset.zone = "12310939";
-    vignette.src = "https://n6wxm.com/vignette.min.js";
-    vignette.async = true;
-    (document.head || document.documentElement).appendChild(vignette);
-  }
-
-  function allowedAdsterraUrl(value) {
-    try {
-      const url = new URL(String(value || ""));
-      return url.protocol === "https:" &&
-        (url.hostname === "profitableratecpmnetwork.com" ||
-          url.hostname.endsWith(".profitableratecpmnetwork.com")) &&
-        url.pathname.toLowerCase().endsWith(".js");
-    } catch {
-      return false;
-    }
-  }
-
-  function loadMonetagPopunder(settings) {
-    if (window.__jazielMonetagOnClickLoaded || settings?.enabled !== true) return;
-    const zone = String(settings.zoneId || "12310947");
-    if (!/^\d+$/.test(zone)) return;
-    window.__jazielMonetagOnClickLoaded = true;
-    const script = document.createElement("script");
-    script.dataset.zone = zone;
-    script.src = "https://al5sm.com/tag.min.js";
-    script.async = true;
-    (document.head || document.documentElement).appendChild(script);
-  }
-
-  function loadAdsterraPopunder(settings) {
-    if (window.__jazielAdsterraPopunderLoaded || settings?.enabled !== true) return;
-    const src = String(settings.scriptUrl || "");
-    if (!allowedAdsterraUrl(src)) return;
-    window.__jazielAdsterraPopunderLoaded = true;
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = true;
-    (document.head || document.documentElement).appendChild(script);
-  }
-
-  async function initializePopunders() {
-    const scriptElement = document.currentScript;
-    const configUrl = scriptElement?.src
-      ? new URL("../data/ads-config.json", scriptElement.src).href
-      : new URL("/assets/data/ads-config.json", window.location.origin).href;
-    try {
-      const response = await fetch(configUrl, { cache: "no-store" });
-      if (!response.ok) throw new Error("Ad configuration unavailable");
-      const config = await response.json();
-      if (config?.version >= 3) {
-        loadMonetagPopunder(config.popunder?.monetag);
-        loadAdsterraPopunder(config.popunder?.adsterra);
-        return;
-      }
-      // Backward compatibility: v2's single toggle represented Monetag OnClick.
-      if (config?.version === 2 && config.popunder?.enabled === true) {
-        loadMonetagPopunder({ enabled: true, zoneId: "12310947" });
-      }
-      // Legacy v1 was the former Admin-controlled Adsterra toggle.
-      if (config?.version === 1 && config.popunder?.enabled === true) {
-        loadAdsterraPopunder({ enabled: true, scriptUrl: config.popunder.scriptUrl });
-      }
-    } catch (error) {
-      console.warn("Jaziel Popunder configuration:", error);
-    }
-  }
-
-  initializePopunders();
+"use strict";
+const AD={popunder:"https://afders.org/1/e8e3e18e23bc98912be677b7e4e98def",smartlink:"https://arwf.org/4/567be2a4b422daea7690ad194e4426c1",nativeScript:"https://bicea.org/21/21eedcd70ecc4dcf8cf6340f7d9e4684",nativeContainer:"21eedcd70ecc4dcf8cf6340f7d9e4684",socialBar:"https://bicea.org/14/f5d1793f5b73998a1add1f2a84757d66",banner250:{key:"b33fe56ca46123d41e41df1a2a7f7dd3",src:"https://bicea.org/22/b33fe56ca46123d41e41df1a2a7f7dd3",width:300,height:250},banner50:{key:"634a517392bd7eee1be1ed4fe1b6f111",src:"https://bicea.org/22/634a517392bd7eee1be1ed4fe1b6f111",width:320,height:50}};
+if(!window.__jazielMonetagInPagePushLoaded){window.__jazielMonetagInPagePushLoaded=true;const s=document.createElement("script");s.dataset.zone="12310830";s.src="https://nap5k.com/tag.min.js";s.async=true;(document.body||document.documentElement).appendChild(s)}
+if(!window.__jazielMonetagVignetteLoaded){window.__jazielMonetagVignetteLoaded=true;const s=document.createElement("script");s.dataset.zone="12310939";s.src="https://n6wxm.com/vignette.min.js";s.async=true;(document.head||document.documentElement).appendChild(s)}
+function addScript(src,parent){const s=document.createElement("script");s.src=src;s.async=true;s.setAttribute("data-cfasync","false");(parent||document.head||document.documentElement).appendChild(s);return s}
+function allowedPopunderUrl(value){try{const u=new URL(String(value||""));return u.protocol==="https:"&&u.hostname==="afders.org"&&/^\/1\/[a-f0-9]{32}$/i.test(u.pathname)}catch{return false}}
+function loadPopunders(config){const p=config?.popunder||{},m=p.monetag,a=p.adsterra;if(m?.enabled===true&&!window.__jazielMonetagOnClickLoaded){const zone=String(m.zoneId||"12310947");if(/^\d+$/.test(zone)){window.__jazielMonetagOnClickLoaded=true;const s=document.createElement("script");s.dataset.zone=zone;s.src="https://al5sm.com/tag.min.js";s.async=true;(document.head||document.documentElement).appendChild(s)}}if(a?.enabled===true&&!window.__jazielAdsterraPopunderLoaded&&allowedPopunderUrl(a.scriptUrl)){window.__jazielAdsterraPopunderLoaded=true;addScript(a.scriptUrl)}}
+function loadSmartlink(config){if(config?.smartlink?.enabled!==true||config.smartlink.url!==AD.smartlink||window.__jazielSmartlinkHandlerLoaded)return;window.__jazielSmartlinkHandlerLoaded=true;document.addEventListener("click",event=>{const link=event.target.closest("a.article-continue");if(link)window.open(AD.smartlink,"_blank","noopener,noreferrer")})}
+function loadSocialBar(){if(window.__jazielAdsterraSocialBarLoaded)return;window.__jazielAdsterraSocialBarLoaded=true;addScript(AD.socialBar)}
+function bannerFrame(slot,unit){const f=document.createElement("iframe");f.title="Advertisement";f.loading="lazy";f.width=String(unit.width);f.height=String(unit.height);f.style.cssText="display:block;border:0;max-width:100%;margin:0 auto;overflow:hidden";f.setAttribute("scrolling","no");f.srcdoc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;overflow:hidden"><script>var atOptions={key:"'+unit.key+'",format:"iframe",height:'+unit.height+',width:'+unit.width+',params:{}};<\\/script><script data-cfasync="false" src="'+unit.src+'"><\\/script></body></html>';slot.replaceChildren(f)}
+function loadDisplayAds(){const slots=[...document.querySelectorAll(".ad-slot")];if(!slots.length)return;const first=slots.shift();if(!document.getElementById(AD.nativeContainer)){first.replaceChildren();const holder=document.createElement("div");holder.id=AD.nativeContainer;first.appendChild(holder);addScript(AD.nativeScript,first)}const unit=window.matchMedia&&window.matchMedia("(max-width: 600px)").matches?AD.banner50:AD.banner250;slots.forEach(slot=>bannerFrame(slot,unit))}
+async function initialize(){loadSocialBar();loadDisplayAds();try{const response=await fetch("/assets/data/ads-config.json",{cache:"no-store"});if(!response.ok)throw new Error("Ad configuration unavailable");const config=await response.json();loadPopunders(config);loadSmartlink(config)}catch(error){console.warn("Jaziel advertising configuration:",error)}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialize,{once:true});else initialize();
 })();
