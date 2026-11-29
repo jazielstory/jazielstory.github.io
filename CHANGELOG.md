@@ -1,9 +1,20 @@
+## 2026-11-29 — Remove Monetag advertising integration; Adsterra only
+
+- **Status:** IMPLEMENTED ON ISOLATED AUDIT BRANCH / PRODUCTION DEPLOYMENT NOT PERFORMED.
+- **Reason:** User explicitly requested removing Monetag ad code from Jaziel Story.
+- **Files changed:** `assets/js/jaziel-ads.js`, `assets/data/ads-config.json`, `admin/admin.js`, `privacy.html`, `terms.html`, `.github/scripts/generate-static-articles.mjs`, and `sw.js`.
+- **Removed:** Monetag In-Page Push, Vignette, and OnClick/Popunder loaders; Monetag Admin switch and legacy config handling; Monetag policy references; and the former third-party worker import from `sw.js`.
+- **Retained:** Adsterra Popunder, Smartlink, Native, Social Bar, and 300×250 / 320×50 banner integrations. `sw.js` is now a neutral worker without a third-party ad import.
+- **Configuration:** Version 5, provider `adsterra`; Adsterra Popunder ON; Smartlink OFF. No Monetag settings remain in the active public config.
+- **Verification:** Source/config review completed; JavaScript syntax and live ad delivery still require automated/browser verification.
+- **Deployment:** No merge to `main`; no production deployment. This work remains on `audit/fix-jaziel-story-2026-11-28`.
+
 ## 2026-11-29 — New Adsterra formats and independent Smartlink control
 
 - **Status:** IMPLEMENTED ON ISOLATED AUDIT BRANCH / PRODUCTION DEPLOYMENT NOT PERFORMED.
 - **Files changed:** `assets/data/ads-config.json`, `assets/js/jaziel-ads.js`, `admin/admin.js`, `admin/index.html`, `index.html`, `article.html`, and all 7 HTML files in `articles/` (6 generated article pages plus one legacy page).
 - **Adsterra formats:** Replaced the previous Popunder URL with the user's new `afders.org` script; added the supplied Native Banner, Social Bar, 300×250 banner, and 320×50 banner codes. Responsive banner units are isolated in individual iframe documents so their global `atOptions` values do not overwrite one another.
-- **Controls:** Adsterra Popunder and Smartlink have separate ON/OFF switches in Admin → Settings. Initial configuration preserves Adsterra Popunder ON and sets Smartlink OFF. Monetag OnClick Popunder remains OFF; existing Monetag In-Page Push and Vignette scripts remain intact.
+- **Controls:** Adsterra Popunder and Smartlink have separate ON/OFF switches in Admin → Settings. Initial configuration preserves Adsterra Popunder ON and sets Smartlink OFF. All Monetag ad loaders and controls have now been removed in the 2026-11-29 Adsterra-only cleanup.
 - **Continue Reading:** When Smartlink is ON, its destination opens in a new tab from the click gesture while the current tab follows the original pagination URL. When OFF, normal pagination is unchanged.
 - **Security/validation:** Popunder URL validation is restricted to HTTPS `afders.org` paths matching the supplied `/1/{32-hex-id}` pattern. Smartlink destination is locked to the exact URL supplied by the user. No tokens or credentials are stored in the public configuration.
 - **Deployment:** No merge to `main`; production deployment has not been authorized or performed. Generated static article pages are refreshed by the existing article-generation workflow after the template change.
@@ -16,7 +27,7 @@
 - **Priority/reason:** P1 — user requested returning Jaziel Story's Popunder provider to Adsterra instead of Monetag/ExoClick.
 - **Files changed:** `assets/data/ads-config.json`, `README.md`, `CHANGELOG.md`.
 - **What changed:** Set the public ads configuration to provider `adsterra`, enabled Adsterra Popunder using the existing validated Adsterra script URL, and kept Monetag OnClick Popunder disabled.
-- **Preserved:** Existing Adsterra Native Banner, Social Bar, and other banner placements; Monetag In-Page Push and Vignette loader code were not removed or modified. This change only switches the Popunder setting; it does not remove every Monetag format.
+- **Preserved:** Existing Adsterra Native Banner, Social Bar, and other banner placements; 
 - **Configuration commit:** `e64688de27fde1b70151ad3dd5018c40a4418c78`.
 - **Verification:** Configuration was written successfully and uses the Adsterra URL already present in the repository. Loader source validates HTTPS Adsterra JavaScript URLs on `*.profitableratecpmnetwork.com`. Live ad delivery has not been tested.
 - **Deployment:** No merge to `main` and no GitHub Pages production deployment. Changes remain on `audit/fix-jaziel-story-2026-11-28`.
