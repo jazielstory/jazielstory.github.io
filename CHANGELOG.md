@@ -2,10 +2,12 @@
 
 - **Status:** IMPLEMENTED ON ISOLATED AUDIT BRANCH / PRODUCTION DEPLOYMENT NOT PERFORMED.
 - **Reason:** User explicitly requested removing Monetag ad code from Jaziel Story.
-- **Files changed:** `assets/js/jaziel-ads.js`, `assets/data/ads-config.json`, `admin/admin.js`, `privacy.html`, `terms.html`, `.github/scripts/generate-static-articles.mjs`, and `sw.js`.
+- **Files changed:** `assets/js/jaziel-ads.js`, `assets/data/ads-config.json`, `admin/admin.js`, `admin/index.html`, `privacy.html`, `terms.html`, `.github/scripts/generate-static-articles.mjs`, `sw.js`, `index.html`, `article.html`, `all.html`, `about.html`, `contact.html`, `category.html`, `search.html`, and all 7 static article HTML files.
 - **Removed:** Monetag In-Page Push, Vignette, and OnClick/Popunder loaders; Monetag Admin switch and legacy config handling; Monetag policy references; and the former third-party worker import from `sw.js`.
 - **Retained:** Adsterra Popunder, Smartlink, Native, Social Bar, and 300×250 / 320×50 banner integrations. `sw.js` is now a neutral worker without a third-party ad import.
 - **Configuration:** Version 5, provider `adsterra`; Adsterra Popunder ON; Smartlink OFF. No Monetag settings remain in the active public config.
+- **Cache refresh:** Updated the shared loader cache key to `20261129-adsterra-only` across root pages, utility pages, Admin, and all 7 static article pages; the generator uses the same key.
+- **Implementation commits:** loader `dad818ac26b8dc50cb83bddd8c513a1bd2511728`; config `7bc1b93331cd084772459c6632488ea6102d4ec6`; Admin final `8c54b976cd697ccbdfb17e2d9cc1d27396d58e43`; worker `a0eb39b9d508fee0bd94ebdca5c35fc4b98ae4f5`; generator `dfc223fe1f334db39513977ec9e9c7d39c335cf4`; privacy `b7dffb662f3b69d729a71422e98b10fdf07a0219`; terms `caa92dc6ffe26814f2a9ded6dcd0aee4a01df486`.
 - **Verification:** Source/config review completed; JavaScript syntax and live ad delivery still require automated/browser verification.
 - **Deployment:** No merge to `main`; no production deployment. This work remains on `audit/fix-jaziel-story-2026-11-28`.
 
