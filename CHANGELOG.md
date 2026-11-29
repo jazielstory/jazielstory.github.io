@@ -1,3 +1,14 @@
+## 2026-11-29 — Switch Popunder back to Adsterra
+
+- **Status:** CONFIGURATION UPDATED ON ISOLATED AUDIT BRANCH / DEPLOYMENT NOT PERFORMED.
+- **Priority/reason:** P1 — user requested returning Jaziel Story's Popunder provider to Adsterra instead of Monetag/ExoClick.
+- **Files changed:** `assets/data/ads-config.json`, `README.md`, `CHANGELOG.md`.
+- **What changed:** Set the public ads configuration to provider `adsterra`, enabled Adsterra Popunder using the existing validated Adsterra script URL, and kept Monetag OnClick Popunder disabled.
+- **Preserved:** Existing Adsterra Native Banner, Social Bar, and other banner placements; Monetag In-Page Push and Vignette loader code were not removed or modified. This change only switches the Popunder setting; it does not remove every Monetag format.
+- **Configuration commit:** `e64688de27fde1b70151ad3dd5018c40a4418c78`.
+- **Verification:** Configuration was written successfully and uses the Adsterra URL already present in the repository. Loader source validates HTTPS Adsterra JavaScript URLs on `*.profitableratecpmnetwork.com`. Live ad delivery has not been tested.
+- **Deployment:** No merge to `main` and no GitHub Pages production deployment. Changes remain on `audit/fix-jaziel-story-2026-11-28`.
+
 ## 2026-11-28 — Dual-provider Popunder controls, Article JSON-LD, and generator path repair
 
 - **Status:** IMPLEMENTED ON ISOLATED BRANCH / AUTOMATED VERIFICATION PENDING.
