@@ -7,7 +7,7 @@
 - **Continue Reading:** When Smartlink is ON, its destination opens in a new tab from the click gesture while the current tab follows the original pagination URL. When OFF, normal pagination is unchanged.
 - **Security/validation:** Popunder URL validation is restricted to HTTPS `afders.org` paths matching the supplied `/1/{32-hex-id}` pattern. Smartlink destination is locked to the exact URL supplied by the user. No tokens or credentials are stored in the public configuration.
 - **Deployment:** No merge to `main`; production deployment has not been authorized or performed. Generated static article pages are refreshed by the existing article-generation workflow after the template change.
-- **Verification:** Configuration JSON and source-level checks are being verified. Live ad delivery, publisher account approval, browser popup behavior, and actual earnings are not confirmed by repository changes.
+- **Verification:** Admin and ad-loader JavaScript passed syntax parsing; configuration JSON parsed successfully; supplied ad URLs, independent toggles, and the Continue Reading click handler were checked in source. The article-generation workflow refreshed the generated article pages with the new cache key. Live ad delivery, publisher account approval, browser popup behavior, and actual earnings are not confirmed by repository checks.
 
 ## 2026-11-29 — Switch Popunder back to Adsterra
 
