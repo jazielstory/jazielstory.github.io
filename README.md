@@ -515,3 +515,15 @@ For every future repository change:
 - **Publishing:** No changes to `articles.json`, public article pages, or publication status.
 - **Commit:** `86a2b364a22f6e0a08be5c1c808081ebdaf1c986`.
 - **Verification:** Draft JSON was fetched again from GitHub and parsed successfully; `draftStatus` is `draft`. Live Admin display has not been checked.
+
+
+## 2026-12-01 — Make static homepage generation repeatable
+
+- **Status:** IMPLEMENTED ON FIX BRANCH / WORKFLOW VERIFICATION PENDING.
+- **Priority/reason:** P1. Publishing a new article failed because the generator replaced one-time placeholder comments in `index.html` and `all.html`; after the first generation those comments disappeared, so later runs left stale homepage content and failed the story-card count check.
+- **Files changed:** `.github/scripts/generate-static-articles.mjs`, `index.html`, `all.html`, `README.md`, `CHANGELOG.md`.
+- **Change:** Added persistent BEGIN/END markers around each generator-owned homepage block (category navigation, featured story, latest cards, popular heading/link/list, and All Stories cards). The generator now replaces content inside those blocks on every run and throws a clear error if a required marker is missing.
+- **Safety:** Article Schema v1, `articles.json`, article drafts, article HTML templates, ad configuration, and existing article content were not changed.
+- **Verification:** Marker placement and source replacement checks completed. Fresh GitHub Actions verification must confirm page generation, homepage counts, sitemap, commit, and Pages deployment.
+- **Commit:** Pending.
+- **Deployment:** Pending successful workflow run.
