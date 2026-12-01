@@ -175,6 +175,14 @@ function homepageStoryCard(article) {
     '<p class="story-excerpt">' + esc(article.description || article.dek || "") + '</p>' +
     '<div class="story-meta">' + meta + '</div></div></a>';
 }
+function replaceGeneratedBlock(source, name, content) {
+  const start = "<!-- JAZIEL:BEGIN:" + name + " -->";
+  const end = "<!-- JAZIEL:END:" + name + " -->";
+  const startAt = source.indexOf(start);
+  const endAt = source.indexOf(end);
+  if (startAt < 0 || endAt < 0 || endAt < startAt) throw new Error("Missing or invalid generated block markers: " + name);
+  return source.slice(0, startAt + start.length) + "\n" + content + "\n" + source.slice(endAt);
+}
 function homepageFeatured(article) {
   if (!article) return '<p class="empty-state">No stories have been published yet.</p>';
   const cover = rootCover(article.cover);
@@ -213,16 +221,16 @@ function generateHomepageFallbacks(sortedArticles) {
   }).slice(0,5);
   const homepagePath = path.join(ROOT,"index.html");
   let homepage = fs.readFileSync(homepagePath,"utf8");
-  homepage = homepage.replace("<!-- JAZIEL:CATEGORY_NAV -->",categoryNav);
-  homepage = homepage.replace("<!-- JAZIEL:FEATURED_STORY -->",homepageFeatured(sortedArticles[0]));
-  homepage = homepage.replace("<!-- JAZIEL:LATEST_STORIES -->",sortedArticles.slice(1,13).map(homepageStoryCard).join("") || '<p class="empty-state">No additional stories have been published yet.</p>');
-  homepage = homepage.replace("<!-- JAZIEL:POPULAR_TITLE -->More Stories",hasViews?"Most Popular":"More Stories");
-  homepage = homepage.replace("<!-- JAZIEL:POPULAR_LINK -->Latest",hasViews?"By views":"Latest");
-  homepage = homepage.replace("<!-- JAZIEL:POPULAR_STORIES -->",ranked.map(a => homepagePopularItem(a,hasViews)).join("") || '<li class="empty-state">Stories will appear here after publication.</li>');
+  homepage = replaceGeneratedBlock(homepage,"CATEGORY_NAV",categoryNav);
+  homepage = replaceGeneratedBlock(homepage,"FEATURED_STORY",homepageFeatured(sortedArticles[0]));
+  homepage = replaceGeneratedBlock(homepage,"LATEST_STORIES",sortedArticles.slice(1,13).map(homepageStoryCard).join("") || '<p class="empty-state">No additional stories have been published yet.</p>');
+  homepage = replaceGeneratedBlock(homepage,"POPULAR_TITLE",hasViews?"Most Popular":"More Stories");
+  homepage = replaceGeneratedBlock(homepage,"POPULAR_LINK",hasViews?"By views":"Latest");
+  homepage = replaceGeneratedBlock(homepage,"POPULAR_STORIES",ranked.map(a => homepagePopularItem(a,hasViews)).join("") || '<li class="empty-state">Stories will appear here after publication.</li>');
   fs.writeFileSync(homepagePath,homepage);
   const allPath = path.join(ROOT,"all.html");
   let allPage = fs.readFileSync(allPath,"utf8");
-  allPage = allPage.replace("<!-- JAZIEL:ALL_STORIES -->",sortedArticles.map(homepageStoryCard).join("") || '<p class="empty-state">No stories have been published yet.</p>');
+  allPage = replaceGeneratedBlock(allPage,"ALL_STORIES",sortedArticles.map(homepageStoryCard).join("") || '<p class="empty-state">No stories have been published yet.</p>');
   fs.writeFileSync(allPath,allPage);
   console.log("Generated homepage and All Stories fallbacks from " + sortedArticles.length + " published articles.");
 }
