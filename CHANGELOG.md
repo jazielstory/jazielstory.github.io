@@ -494,3 +494,12 @@ Every repository change must be recorded in this file and summarized in `README.
 - **Article Schema v1:** Unchanged. `articles.json` and public article pages were not modified.
 - **Commits:** Draft `86a2b364a22f6e0a08be5c1c808081ebdaf1c986`; README `1e5d65e8bded34bb1238f19691125b639f3d02ce`; CHANGELOG pending.
 - **Verification:** Draft was read back from GitHub and parsed successfully; status confirmed as `draft`. Live Admin display and deployment were not checked.
+
+## 2026-12-01 — Collapse failed/empty homepage ad placements
+
+- Removed minimum-height, dashed placeholder, and dark/empty visual treatment from homepage ad slots so unfilled slots do not push the featured story down.
+- Added failure handling for the Adsterra native loader and banner iframe scripts; failed placements are removed instead of leaving large blank blocks.
+- Bumped homepage CSS and ad-loader cache keys.
+- Repaired invalid duplicate nested anchor markup around the featured story.
+- Preserved existing Adsterra units/configuration and article content.
+- Status: isolated branch; validation and deployment pending.
