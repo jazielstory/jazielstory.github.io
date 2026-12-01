@@ -1,0 +1,166 @@
+{
+  "draftVersion": 1,
+  "draftStatus": "draft",
+  "savedAt": "2026-12-02T07:03:00+09:00",
+  "sourceNotes": [
+    {
+      "publisher": "National Museum of Australia",
+      "url": "https://www.nma.gov.au/defining-moments/resources/prickly-pear-eradication",
+      "note": "Primary museum context for the First Fleet introduction in 1788, cochineal dye plans, and the prickly pear's early history."
+    },
+    {
+      "publisher": "Queensland State Archives",
+      "url": "https://blogs.archives.qld.gov.au/2018/04/24/the-prickly-pear-problem/",
+      "note": "Historical records on the 24-million-hectare infestation, abandoned farms, failed control methods, and the £10,000 reward."
+    },
+    {
+      "publisher": "CSIROpedia",
+      "url": "https://csiropedia.csiro.au/prickly-pear-control/",
+      "note": "Scientific history of the Commonwealth Prickly Pear Board and the 1926 release of Cactoblastis cactorum."
+    },
+    {
+      "publisher": "Weeds Australia",
+      "url": "https://weeds.org.au/profiles/common-prickly-pear/",
+      "note": "Details on the 2.2 billion eggs distributed from 1927 to 1931 and approximately 7 million hectares reclaimed by 1932."
+    },
+    {
+      "publisher": "Nature (1933)",
+      "url": "https://www.nature.com/articles/131613b0",
+      "note": "Contemporary scientific report describing the distribution of billions of eggs and the scale of prickly pear destruction by 1933."
+    }
+  ],
+  "article": {
+    "id": "draft-prickly-pear-australia-cactoblastis-20261202",
+    "title": "The Cactus That Nearly Swallowed Australia — and the Moth That Stopped It",
+    "slug": "australia-prickly-pear-cactus-cactoblastis-moth",
+    "description": "By the 1920s, prickly pear had invaded more than 24 million hectares of Queensland and New South Wales. Australia’s unlikely answer was a tiny South American moth whose caterpillars helped reclaim millions of hectares.",
+    "category": "History & Nature",
+    "date": "2026-12-02",
+    "readTime": "7 min read",
+    "dek": "A plant brought to Australia in the colonial era became one of the country’s worst invasive weeds. Its remarkable defeat became a landmark in biological pest control.",
+    "cover": "",
+    "intro": "Imagine watching a wall of cactus swallow farms, roads, and grazing land — and discovering that cutting it down only helps it spread. That was the crisis facing parts of eastern Australia in the early 20th century. Prickly pear had become so widespread that millions of hectares were difficult or impossible to use. Governments tried laws, machinery, chemicals, and rewards. Then scientists turned to an unexpected ally from South America: a small moth called Cactoblastis cactorum. Its caterpillars would help change the course of the invasion.",
+    "sections": [
+      {
+        "heading": "How a Useful Plant Became a National Problem",
+        "paragraphs": [
+          "Prickly pear is the common name for several cactus species in the genus Opuntia. The plants are native to the Americas, but some were introduced to Australia during the early years of European settlement. The National Museum of Australia records prickly pear plants arriving with the First Fleet in 1788, probably as part of an attempt to establish a cochineal dye industry.",
+          "Cochineal insects feed on certain cactus species. When crushed, the insects produce a vivid red dye that was valuable before synthetic dyes became widely available. British interest in the trade was connected to the demand for red textiles, including military uniforms. The insects did not establish the hoped-for industry in Australia, but the cactus survived.",
+          "Prickly pear was later moved and planted in different places, including as garden plants, hedges, and boundary markers. Some species also spread through pastoral districts. In suitable conditions, broken plant segments could take root, allowing the cactus to expand rapidly."
+        ]
+      },
+      {
+        "heading": "A Green Wall Across Queensland and New South Wales",
+        "paragraphs": [
+          "By the early 20th century, prickly pear had become a serious agricultural and environmental threat, especially in Queensland and New South Wales. Estimates put the infested area at more than 24 million hectares by the 1920s — roughly 60 million acres. This was not the whole Australian continent, but an enormous area of valuable land across two eastern states.",
+          "Dense stands made grazing difficult and overwhelmed native vegetation. Farmers and graziers abandoned properties when the cost of clearing the cactus became too high. Contemporary accounts described a weed advancing across the landscape and turning productive land into near-impenetrable thickets.",
+          "Authorities tried a long list of approaches. People cut, burned, buried, and mechanically crushed the plants. Chemicals such as arsenic-based treatments were also considered or used, but these methods were dangerous, expensive, or ineffective on the scale required. Queensland even offered a £10,000 reward for a successful solution. The prize did not produce a practical answer."
+        ]
+      },
+      {
+        "heading": "Scientists Looked for the Cactus’s Natural Enemies",
+        "paragraphs": [
+          "A different strategy began to take shape in 1912, when a commission investigated the possibility of controlling prickly pear with insects that naturally attacked cacti in their native range. The idea was biological control: instead of trying to destroy every plant by hand, researchers would identify a specialist natural enemy capable of suppressing the invasive weed.",
+          "The Commonwealth Prickly Pear Board was established in 1920 to coordinate the campaign. Scientists investigated potential control agents in the Americas and tested imported insects under controlled conditions. Several agents were considered, but one South American moth proved especially important.",
+          "Cactoblastis cactorum was brought from Argentina. After earlier attempts and testing, successful releases began in 1926. The moth’s caterpillars feed inside the fleshy cactus pads, damaging the plant from within and often causing entire sections to collapse."
+        ]
+      },
+      {
+        "heading": "Billions of Eggs and a Carefully Organised Campaign",
+        "paragraphs": [
+          "The biological-control effort became a major logistical operation. Around 10 million eggs were distributed across affected areas in 1926 and 1927. A much larger programme followed: approximately 2.2 billion eggs were released between 1927 and 1931, according to historical accounts compiled by Weeds Australia.",
+          "The eggs were attached to cactus plants so that the caterpillars would hatch close to their food source. Distribution involved organised teams, transport, and instructions for landholders. It was not a single dramatic attack, but a sustained campaign that spread the moth across large areas.",
+          "As the larvae bored into the cactus pads and fed, heavily infested stands weakened, rotted, and collapsed. The results became increasingly visible by the early 1930s. A 1933 report in the scientific journal Nature described the destruction of about 80 percent of the dense prickly pear stands in Queensland and around 50 to 60 percent in New South Wales at that stage."
+        ]
+      },
+      {
+        "heading": "Millions of Hectares Returned to Use",
+        "paragraphs": [
+          "By 1932, nearly 7 million hectares of previously infested land had reportedly been made available again. Farms and grazing properties could return to productive use, and some communities that had struggled during the invasion began to recover.",
+          "The campaign did not mean that every prickly pear plant disappeared from Australia. Some populations survived, and the weed has continued to require monitoring and management. The moth helped bring the devastating outbreak under control, rather than permanently erasing every cactus from the landscape.",
+          "The outcome is widely regarded as one of the most successful examples of biological weed control. It also showed why this approach requires careful scientific testing: introducing a living control agent can have ecological consequences, so its host range and potential effects must be understood before release."
+        ]
+      },
+      {
+        "heading": "The Moth’s Legacy",
+        "paragraphs": [
+          "The story of prickly pear and Cactoblastis cactorum is a striking example of how a small organism can influence an enormous environmental problem. A cactus introduced for human purposes spread far beyond its intended role. After decades of failed attempts to contain it, researchers found a specialist insect that could attack the plant where conventional methods had struggled.",
+          "The campaign became part of Australia’s history of agricultural science and biological control. In Queensland, the achievement is commemorated through the Cactoblastis Memorial at the town of Boonarga, recognising the insect’s role in helping reclaim invaded land.",
+          "The lesson is not that nature always provides an easy fix. It is that understanding the relationships between species can sometimes offer a more effective response than force alone — provided the science is rigorous and the risks are carefully assessed."
+        ]
+      }
+    ],
+    "images": [
+      {
+        "src": "",
+        "alt": "A dense historical landscape of prickly pear cactus covering farmland in Queensland during the 1920s.",
+        "caption": "Prickly pear formed dense stands across large areas of Queensland and New South Wales in the early 20th century. (Historical illustration.)"
+      },
+      {
+        "src": "",
+        "alt": "A close-up of prickly pear cactus pads covered with spines in an Australian rural landscape.",
+        "caption": "Several Opuntia species became invasive in Australia, spreading through both seeds and rooted plant segments."
+      },
+      {
+        "src": "",
+        "alt": "A Cactoblastis cactorum moth resting beside its caterpillars on a prickly pear cactus pad.",
+        "caption": "The South American moth Cactoblastis cactorum was introduced as a biological control agent against prickly pear."
+      },
+      {
+        "src": "",
+        "alt": "Cactoblastis caterpillars feeding inside a damaged prickly pear cactus pad.",
+        "caption": "The moth’s larvae feed inside cactus pads, weakening and often destroying the plant."
+      },
+      {
+        "src": "",
+        "alt": "A restored Australian grazing property after the decline of dense prickly pear infestations.",
+        "caption": "Biological control helped return millions of hectares of previously infested land to productive use."
+      }
+    ],
+    "bibleVerse": {},
+    "closing": "The prickly pear invasion was not defeated by a stronger machine or a more powerful chemical. It was brought under control through years of research and the work of a tiny moth’s caterpillars. The campaign reclaimed millions of hectares and became a landmark in biological control — while leaving an important reminder that introducing species into a new environment must always be approached with care.",
+    "seo": {
+      "title": "How a Tiny Moth Helped Defeat Australia’s Prickly Pear Invasion",
+      "description": "Discover how prickly pear invaded 24 million hectares in eastern Australia and how the Cactoblastis moth helped reclaim millions of hectares."
+    },
+    "og": {
+      "title": "The Cactus That Nearly Swallowed Australia",
+      "description": "The prickly pear invasion covered millions of hectares — until scientists turned to a tiny moth from Argentina.",
+      "image": ""
+    },
+    "tags": [
+      "Australia history",
+      "Prickly pear",
+      "Cactoblastis cactorum",
+      "Biological control",
+      "Invasive species",
+      "Queensland history",
+      "Environmental history",
+      "Nature documentary"
+    ],
+    "relatedArticles": [],
+    "featured": false
+  },
+  "imageRecommendations": [
+    {
+      "placement": "cover",
+      "purpose": "Create a cinematic 16:9 editorial cover showing a vast prickly pear invasion across Australian farmland, with a small Cactoblastis moth in the foreground. No text, no logos, realistic historical documentary style."
+    },
+    {
+      "placement": "body-1",
+      "purpose": "Historical 1920s Queensland farm almost swallowed by dense prickly pear cactus, abandoned fence and farmhouse, documentary realism."
+    },
+    {
+      "placement": "body-2",
+      "purpose": "Scientific macro view of Cactoblastis cactorum caterpillars boring into a prickly pear pad, accurate natural-history illustration, no gore."
+    },
+    {
+      "placement": "body-3",
+      "purpose": "1920s biological control operation in Queensland, workers distributing small egg-bearing paper strips onto prickly pear plants, historical documentary scene."
+    },
+    {
+      "placement": "body-4",
+      "purpose": "Australian grazing land recovering after prickly pear control, scattered cactus remains and open pasture, early 1930s historical documentary look."
+    }
+  ]
+}
