@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T00:00:00.000Z",
+  "savedAt": "2026-12-01T11:25:27.991Z",
   "sourceNotes": [
     {
       "publisher": "Library of Congress",
@@ -127,7 +127,13 @@
         ]
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-1.webp",
+        "alt": "A group of reindeer with large antlers standing in a snowy enclosure during winter.",
+        "caption": "Real reindeer are the animals behind the familiar Christmas tradition of Santa’s eight-reindeer sleigh team."
+      }
+    ],
     "bibleVerse": {},
     "closing": "Santa Claus’s reindeer may be fictional flying companions, but the real animals behind the legend are extraordinary. From growing antlers in both sexes to surviving freezing Arctic winters, reindeer have natural abilities that are fascinating even without magic. And perhaps the most surprising detail is that the antlered reindeer seen in traditional Christmas illustrations could resemble female reindeer during winter. Whether you believe in Santa Claus or simply enjoy the Christmas tradition, these animals deserve appreciation for their remarkable place in nature and holiday culture. Merry Christmas!",
     "seo": {
