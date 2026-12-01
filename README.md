@@ -519,11 +519,13 @@ For every future repository change:
 
 ## 2026-12-01 — Make static homepage generation repeatable
 
-- **Status:** IMPLEMENTED ON FIX BRANCH / WORKFLOW VERIFICATION PENDING.
+- **Status:** DONE / DEPLOYED.
 - **Priority/reason:** P1. Publishing a new article failed because the generator replaced one-time placeholder comments in `index.html` and `all.html`; after the first generation those comments disappeared, so later runs left stale homepage content and failed the story-card count check.
 - **Files changed:** `.github/scripts/generate-static-articles.mjs`, `.github/workflows/generate-static-articles.yml`, `index.html`, `all.html`, `README.md`, `CHANGELOG.md`.
 - **Change:** Added persistent BEGIN/END markers around each generator-owned homepage block (category navigation, featured story, latest cards, popular heading/link/list, and All Stories cards). The generator now replaces content inside those blocks on every run and throws a clear error if a required marker is missing.
 - **Safety:** Article Schema v1, `articles.json`, article drafts, article HTML templates, ad configuration, and existing article content were not changed.
 - **Verification:** Marker placement and source replacement checks completed. The pull-request validation run generated all 7 article pages and passed article-page, SEO/asset, homepage/All Stories count, and sitemap/robots checks. The generated-page commit step is intentionally skipped for pull requests; it runs after merge on the main push. The first PR run exposed this detached-HEAD limitation, which is now guarded.
-- **Commit:** Pending.
-- **Deployment:** Pending successful workflow run.
+- **Fix commit:** `c957048f853a30537f3960f62d1f3052be880545`.
+- **Generated article commit:** `59cc4a867ec99d10b679d8542ac910a41e3a1244`.
+- **Verification:** Pull-request validation passed (run `46655334054`); main-branch generator passed all steps including generated-page commit (run `46655422235`); GitHub Pages deployment completed successfully (run `46655449020`). The Santa article HTML now exists in `main` at `articles/10-amazing-facts-about-santa-claus-reindeer.html`.
+- **Deployment:** GitHub Pages workflow succeeded. Direct live HTTP verification was not available from this session; user should refresh the article URL to confirm browser access.
