@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-02T00:00:00.000Z",
+  "savedAt": "2026-12-01T19:06:55.690Z",
   "sourceNotes": [
     {
       "publisher": "McDonald's USA Corporate Newsroom",
@@ -80,7 +80,13 @@
         ]
       }
     ],
-    "images": [],
+    "images": [
+      {
+        "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-1.webp",
+        "alt": "McDonald’s Home Alone Meal 2026 featuring a burger, Little Nero’s Pizza McShaker Fries, a drink, and festive collectible socks.",
+        "caption": "A festive look at the McDonald’s Home Alone Meal 2026, featuring pizza-inspired fries, a burger, and collectible Christmas socks. (AI-generated illustration.)"
+      }
+    ],
     "bibleVerse": {},
     "closing": "McDonald’s Home Alone Meal turns a well-known Christmas movie into a limited-time holiday menu with collectible socks, pizza-inspired fries, a themed dipping sauce, and a dessert inspired by Kevin McCallister’s over-the-top tastes. The promotion also brings Macaulay Culkin back to the character that made the film memorable for generations. For fans in the United States, the key date is December 1, 2026, although participation and supplies vary by restaurant. As with any limited-time promotion, checking the local McDonald’s app or restaurant menu is the best way to confirm availability.",
     "seo": {
