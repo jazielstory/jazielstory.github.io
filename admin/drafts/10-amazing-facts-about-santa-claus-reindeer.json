@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T12:31:58.538Z",
+  "savedAt": "2026-12-01T12:40:23.334Z",
   "sourceNotes": [
     {
       "publisher": "Library of Congress",
@@ -152,6 +152,11 @@
         "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-5.webp",
         "alt": "A reindeer with large antlers searching for food beneath the snow in a winter forest.",
         "caption": "Female reindeer generally retain their antlers through winter, while adult males typically shed theirs in late autumn."
+      },
+      {
+        "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-6.webp",
+        "alt": "A reindeer with thick winter fur and frost-covered antlers standing in a snowy Arctic landscape, with visible breath in the freezing air.",
+        "caption": "Reindeer survive harsh Arctic winters with thick insulating coats that help protect them from extreme cold."
       }
     ],
     "bibleVerse": {},
