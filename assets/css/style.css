@@ -249,25 +249,30 @@ main {
 /* ---------- Ad Slots ---------- */
 
 .ad-slot {
-  min-height: 90px;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 22px 0;
-  border: 1px dashed #d5d5d1;
-  border-radius: 12px;
-  color: #999;
-  background: #fafaf8;
-  font-size: .7rem;
-  text-transform: uppercase;
-  letter-spacing: .08em;
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  overflow: hidden;
 }
 
-/* Keep Adsterra code inside these containers.
-   Replace the placeholder text with the supplied Adsterra code. */
+/* Empty or blocked ad placements must not reserve large blank areas. */
+.ad-slot:empty,
+.ad-slot[hidden] {
+  display: none !important;
+}
 
-.ad-slot:empty::before {
-  content: "Advertisement";
+.ad-slot iframe {
+  display: block;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
 }
 
 /* ---------- Story List ---------- */
