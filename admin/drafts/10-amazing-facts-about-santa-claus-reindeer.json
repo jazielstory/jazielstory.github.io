@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T13:04:35.196Z",
+  "savedAt": "2026-12-01T13:07:33.569Z",
   "sourceNotes": [
     {
       "publisher": "Library of Congress",
@@ -172,6 +172,11 @@
         "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-9.webp",
         "alt": "A herd of Rangifer tarandus, the species known as reindeer in some regions and caribou in North America.",
         "caption": "Reindeer and caribou are two regional names for the same species, Rangifer tarandus."
+      },
+      {
+        "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-10.webp",
+        "alt": "Santa Claus standing beside a real reindeer in a snowy Christmas landscape.",
+        "caption": "Real reindeer are remarkable Arctic animals, but flying through the sky belongs to Christmas folklore."
       }
     ],
     "bibleVerse": {},
