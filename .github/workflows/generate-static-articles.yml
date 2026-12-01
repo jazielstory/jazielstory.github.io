@@ -115,6 +115,7 @@ jobs:
             console.log("Verified sitemap.xml (" + urls.length + " URLs) and robots.txt.");
           '
       - name: Commit generated pages
+        if: github.event_name != 'pull_request'
         run: |
           # git diff ignores untracked files; mark new pages intent-to-add first.
           git add -N -f articles/ sitemap.xml robots.txt index.html all.html
