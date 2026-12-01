@@ -529,3 +529,14 @@ For every future repository change:
 - **Generated article commit:** `59cc4a867ec99d10b679d8542ac910a41e3a1244`.
 - **Verification:** Pull-request validation passed (run `46655334054`); main-branch generator passed all steps including generated-page commit (run `46655422235`); GitHub Pages deployment completed successfully (run `46655449020`). The Santa article HTML now exists in `main` at `articles/10-amazing-facts-about-santa-claus-reindeer.html`.
 - **Deployment:** GitHub Pages workflow succeeded. Direct live HTTP verification was not available from this session; user should refresh the article URL to confirm browser access.
+
+## 2026-12-01 — Collapse failed/empty homepage ad placements
+
+- **Status:** IMPLEMENTED ON ISOLATED BRANCH / VALIDATION AND DEPLOYMENT PENDING.
+- **Reason:** Mobile homepage screenshot showed a large blank/dark advertising area between category navigation and the featured story.
+- **Files changed:** `index.html`, `assets/css/style.css`, `assets/js/jaziel-ads.js`, `README.md`, `CHANGELOG.md`.
+- **Changes:** Removed the fixed visual placeholder styling from ad slots; empty placements no longer reserve vertical space. The homepage Adsterra native placement is removed if its loader fails or produces no ad content after a short wait. Banner placements report blocked script loads to the parent page so the empty slot can be removed. Updated cache keys for the homepage stylesheet and ad loader.
+- **Additional markup repair:** Removed the duplicate nested anchor around the generator-managed featured story, leaving one valid clickable card.
+- **Preserved:** Adsterra provider, ad unit IDs and URLs, Popunder/Smartlink configuration, article data, SEO metadata, and generator-managed content markers.
+- **Verification:** Source-level checks performed; browser rendering and real ad delivery must still be checked after deployment.
+- **Deployment:** Not merged or deployed at documentation time.
