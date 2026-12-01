@@ -1,3 +1,15 @@
+## 2026-12-01 — Santa Claus’s reindeer facts article draft
+
+- **Status:** DRAFT SAVED / NOT PUBLISHED.
+- **Draft file:** `admin/drafts/10-amazing-facts-about-santa-claus-reindeer.json`.
+- **Slug:** `10-amazing-facts-about-santa-claus-reindeer`.
+- **Change:** Added an English-language, 10-section Christmas & Culture article covering the eight-reindeer poem tradition, Rudolph’s 1939 origin, reindeer antlers, Arctic adaptations, diet, hooves, and the reindeer/caribou species distinction.
+- **Editorial caveat:** The suggestion that Santa’s antlered reindeer could be female is presented as a possibility, not a proven fact; antler retention by castrated males is noted.
+- **Images/cover:** Not added; cover and body image arrays remain empty for editorial selection.
+- **Publication:** No changes to `articles.json`, public article pages, or publication status. The draft remains unpublished and can be loaded for editing in Admin → Drafts.
+- **Commit:** `f24c89b78b735cbb85316a6f0e5e8c4dd59ffc34`.
+- **Verification:** Draft JSON was written successfully through GitHub Contents API. Full source-link verification, image selection, and live Admin display remain pending.
+
 ## 2026-11-29 — Remove Monetag advertising integration; Adsterra only
 
 - **Status:** IMPLEMENTED ON ISOLATED AUDIT BRANCH / PRODUCTION DEPLOYMENT NOT PERFORMED.
