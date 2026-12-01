@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T12:40:23.334Z",
+  "savedAt": "2026-12-01T12:44:01.258Z",
   "sourceNotes": [
     {
       "publisher": "Library of Congress",
@@ -157,6 +157,16 @@
         "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-6.webp",
         "alt": "A reindeer with thick winter fur and frost-covered antlers standing in a snowy Arctic landscape, with visible breath in the freezing air.",
         "caption": "Reindeer survive harsh Arctic winters with thick insulating coats that help protect them from extreme cold."
+      },
+      {
+        "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-7.webp",
+        "alt": "A team of reindeer running across deep snow, showing their sturdy legs and specialized hooves.",
+        "caption": "Reindeer have broad, specialized hooves that help them travel across snow, ice, and difficult terrain."
+      },
+      {
+        "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-8.webp",
+        "alt": "A reindeer eating lichen from Santa Claus's gloved hand in a snowy winter forest.",
+        "caption": "Reindeer rely on lichen as an important winter food source when vegetation is covered by snow."
       }
     ],
     "bibleVerse": {},
