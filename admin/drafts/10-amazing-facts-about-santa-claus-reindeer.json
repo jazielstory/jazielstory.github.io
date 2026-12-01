@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T11:25:27.991Z",
+  "savedAt": "2026-12-01T11:37:44.167Z",
   "sourceNotes": [
     {
       "publisher": "Library of Congress",
@@ -132,6 +132,11 @@
         "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-1.webp",
         "alt": "A group of reindeer with large antlers standing in a snowy enclosure during winter.",
         "caption": "Real reindeer are the animals behind the familiar Christmas tradition of Santa’s eight-reindeer sleigh team."
+      },
+      {
+        "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-2.webp",
+        "alt": "A vintage Christmas illustration of Santa Claus riding a sleigh pulled by eight reindeer under a full moon.",
+        "caption": "The familiar names of Santa’s eight reindeer became popular through the famous 1823 Christmas poem, A Visit from St. Nicholas."
       }
     ],
     "bibleVerse": {},
