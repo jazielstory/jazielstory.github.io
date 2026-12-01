@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T19:09:36.036Z",
+  "savedAt": "2026-12-01T19:14:35.496Z",
   "sourceNotes": [
     {
       "publisher": "McDonald's USA Corporate Newsroom",
@@ -90,6 +90,11 @@
         "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-2.webp",
         "alt": "McDonald’s Home Alone Meal 2026 featuring a burger, Little Nero’s Pizza McShaker Fries, a soft drink, and three collectible Christmas socks.",
         "caption": "The Home Alone Meal combines a choice of entrée with themed fries and limited-edition collectible socks. (AI-generated illustration.)"
+      },
+      {
+        "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-3.webp",
+        "alt": "McDonald’s Home Alone Meal 2026 Little Nero’s Pizza McShaker Fries with pizza-inspired seasoning in a festive promotional setting.",
+        "caption": "Little Nero’s Pizza McShaker Fries feature golden fries coated with pizza-inspired seasoning, bringing a movie reference to McDonald’s holiday menu. (AI-generated illustration.)"
       }
     ],
     "bibleVerse": {},
