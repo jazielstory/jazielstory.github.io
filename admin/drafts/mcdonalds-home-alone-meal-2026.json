@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T19:15:50.532Z",
+  "savedAt": "2026-12-01T19:16:25.365Z",
   "sourceNotes": [
     {
       "publisher": "McDonald's USA Corporate Newsroom",
@@ -100,6 +100,11 @@
         "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-4.webp",
         "alt": "McDonald’s Home Alone Meal 2026 featuring Lovely Cheese Pizza Dipping Sauce and Everything Sundae McFlurry with festive holiday decorations.",
         "caption": "The holiday promotion features a creamy cheese pizza dipping sauce and an Everything Sundae McFlurry with chocolate cookie pieces and colorful candy toppings. (AI-generated illustration.)"
+      },
+      {
+        "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-5.webp",
+        "alt": "McDonald’s Home Alone Meal 2026 collectible Christmas socks featuring red, blue, and green holiday designs inspired by the movie.",
+        "caption": "Three festive sock designs inspired by Home Alone, featured as collectible merchandise in McDonald’s 2026 holiday promotion. (AI-generated illustration.)"
       }
     ],
     "bibleVerse": {},
