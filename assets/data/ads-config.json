@@ -3,7 +3,7 @@
   "provider": "adsterra",
   "popunder": {
     "adsterra": {
-      "enabled": true,
+      "enabled": false,
       "scriptUrl": "https://afders.org/1/e8e3e18e23bc98912be677b7e4e98def"
     }
   },
