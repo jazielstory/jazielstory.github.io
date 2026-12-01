@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T19:16:25.365Z",
+  "savedAt": "2026-12-01T19:18:52.580Z",
   "sourceNotes": [
     {
       "publisher": "McDonald's USA Corporate Newsroom",
@@ -105,6 +105,11 @@
         "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-5.webp",
         "alt": "McDonald’s Home Alone Meal 2026 collectible Christmas socks featuring red, blue, and green holiday designs inspired by the movie.",
         "caption": "Three festive sock designs inspired by Home Alone, featured as collectible merchandise in McDonald’s 2026 holiday promotion. (AI-generated illustration.)"
+      },
+      {
+        "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-6.webp",
+        "alt": "McDonald’s Home Alone Meal 2026 promotion compared between the United States and United Kingdom, showing different menus and regional availability.",
+        "caption": "The Home Alone holiday promotion differs between the United States and United Kingdom, with separate menu items and launch schedules. (AI-generated illustration.)"
       }
     ],
     "bibleVerse": {},
