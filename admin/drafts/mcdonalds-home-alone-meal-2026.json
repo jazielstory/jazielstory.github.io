@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T19:14:35.496Z",
+  "savedAt": "2026-12-01T19:15:50.532Z",
   "sourceNotes": [
     {
       "publisher": "McDonald's USA Corporate Newsroom",
@@ -95,6 +95,11 @@
         "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-3.webp",
         "alt": "McDonald’s Home Alone Meal 2026 Little Nero’s Pizza McShaker Fries with pizza-inspired seasoning in a festive promotional setting.",
         "caption": "Little Nero’s Pizza McShaker Fries feature golden fries coated with pizza-inspired seasoning, bringing a movie reference to McDonald’s holiday menu. (AI-generated illustration.)"
+      },
+      {
+        "src": "assets/images/articles/mcdonalds-home-alone-meal-2026-4.webp",
+        "alt": "McDonald’s Home Alone Meal 2026 featuring Lovely Cheese Pizza Dipping Sauce and Everything Sundae McFlurry with festive holiday decorations.",
+        "caption": "The holiday promotion features a creamy cheese pizza dipping sauce and an Everything Sundae McFlurry with chocolate cookie pieces and colorful candy toppings. (AI-generated illustration.)"
       }
     ],
     "bibleVerse": {},
