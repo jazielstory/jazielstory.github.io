@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T12:21:31.212Z",
+  "savedAt": "2026-12-01T12:31:58.538Z",
   "sourceNotes": [
     {
       "publisher": "Library of Congress",
@@ -147,6 +147,11 @@
         "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-4.webp",
         "alt": "A group of reindeer standing and feeding in a snowy Arctic landscape, with a large antlered reindeer in the foreground.",
         "caption": "Both male and female reindeer grow antlers, an unusual characteristic among deer species."
+      },
+      {
+        "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-5.webp",
+        "alt": "A reindeer with large antlers searching for food beneath the snow in a winter forest.",
+        "caption": "Female reindeer generally retain their antlers through winter, while adult males typically shed theirs in late autumn."
       }
     ],
     "bibleVerse": {},
