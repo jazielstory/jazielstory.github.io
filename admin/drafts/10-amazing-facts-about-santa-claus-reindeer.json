@@ -1,7 +1,7 @@
 {
   "draftVersion": 1,
   "draftStatus": "draft",
-  "savedAt": "2026-12-01T11:37:44.167Z",
+  "savedAt": "2026-12-01T11:48:03.855Z",
   "sourceNotes": [
     {
       "publisher": "Library of Congress",
@@ -137,6 +137,11 @@
         "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-2.webp",
         "alt": "A vintage Christmas illustration of Santa Claus riding a sleigh pulled by eight reindeer under a full moon.",
         "caption": "The familiar names of Santa’s eight reindeer became popular through the famous 1823 Christmas poem, A Visit from St. Nicholas."
+      },
+      {
+        "src": "assets/images/articles/10-amazing-facts-about-santa-claus-reindeer-3.webp",
+        "alt": "A reindeer with large antlers, wearing a red halter, with a glowing red nose in a snowy winter setting.",
+        "caption": "Rudolph the Red-Nosed Reindeer was created by Robert L. May in 1939 and later became one of the most recognizable Christmas characters."
       }
     ],
     "bibleVerse": {},
