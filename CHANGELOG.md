@@ -5,7 +5,7 @@
 - **Files changed:** `.github/scripts/generate-static-articles.mjs`, `.github/workflows/generate-static-articles.yml`, `index.html`, `all.html`, `README.md`, `CHANGELOG.md`.
 - **Change:** Added persistent BEGIN/END markers around each generator-owned homepage block (category navigation, featured story, latest cards, popular heading/link/list, and All Stories cards). The generator now replaces content inside those blocks on every run and throws a clear error if a required marker is missing.
 - **Safety:** Article Schema v1, `articles.json`, article drafts, article HTML templates, ad configuration, and existing article content were not changed.
-- **Verification:** Marker placement and source replacement checks completed. Fresh GitHub Actions verification must confirm page generation, homepage counts, sitemap, commit, and Pages deployment.
+- **Verification:** Marker placement and source replacement checks completed. The pull-request validation run generated all 7 article pages and passed article-page, SEO/asset, homepage/All Stories count, and sitemap/robots checks. The generated-page commit step is intentionally skipped for pull requests; it runs after merge on the main push. The first PR run exposed this detached-HEAD limitation, which is now guarded.
 - **Commit:** Pending.
 - **Deployment:** Pending successful workflow run.
 
